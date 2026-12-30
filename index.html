@@ -1,13 +1,603 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/src/assets/img/logo.jpg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Bomberos Voluntarios de José C. Paz</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un centro de entrenamiento | Bomberos Voluntarios de José C. Paz</title>
+<meta name="description" content="Ayudá a los Bomberos Voluntarios de José C. Paz a armar su centro de entrenamiento.">
+<meta property="og:title" content="Un centro de entrenamiento">
+<meta property="og:description" content="Ayudanos a armar su centro de entrenamiento. Bomberos Voluntarios de José C. Paz.">
+<meta name="theme-color" content="#D42820">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;600&display=swap">
+<style>
+:root{
+  --rojo:#D42820;          /* tomado del logo de Instagram; confirmar con el escudo oficial */
+  --rojo-osc:#A81D17;
+  --tinta:#1A1A1C;
+  --gris:#55565A;
+  --chapa:#EEEDEC;
+  --linea:#B7C0C8;
+  --blanco:#fff;
+  --amarillo:#F5B700;
+  --titulo:"Barlow Condensed","Roboto Condensed","Arial Narrow",sans-serif;
+  --texto:"Barlow",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --barra:76px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px;scroll-padding-bottom:var(--barra)}
+body{font:400 1.0625rem/1.55 var(--texto);color:var(--tinta);background:var(--blanco);padding-bottom:var(--barra)}
+h1,h2,h3{font-family:var(--titulo);font-weight:700;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(2.35rem,10.5vw,4.75rem);line-height:.98}
+h2{font-size:clamp(2rem,7.5vw,3rem);margin-bottom:.75rem}
+h3{font-size:1.5rem}
+p{max-width:62ch}
+a{color:inherit}
+ul,ol{list-style:none}
+strong,dt{font-weight:600}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:3px;box-shadow:0 0 0 6px var(--amarillo)}
+.wrap{width:min(100% - 32px,1120px);margin-inline:auto}
+section{padding-block:56px}
+.gris{background:var(--chapa)}
+.salto{position:absolute;left:-999px;top:0;background:var(--blanco);padding:12px 16px;z-index:30}
+.salto:focus{left:8px;top:8px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Aviso y header */
+.arriba{display:contents}
+header{border-bottom:4px solid var(--rojo);background:var(--blanco)}
+.cab{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding-block:10px 2px;row-gap:2px}
+.marca{display:flex;align-items:center;gap:12px;margin-right:auto;text-decoration:none;line-height:1.15}
+.escudo{flex:none;width:52px;height:52px;border-radius:50%}
+.marca b{display:block;font:700 1.15rem/1.1 var(--titulo)}
+.marca small{font-size:.8rem;color:var(--gris)}
+nav{display:flex;gap:24px;width:100%}
+nav a{font-weight:600;padding-block:8px}
+
+/* Botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 24px;border:2px solid var(--rojo);border-radius:4px;background:var(--rojo);color:var(--blanco);font:600 1.0625rem/1.2 var(--texto);text-decoration:none;text-align:center;cursor:pointer}
+.btn:hover{background:var(--rojo-osc);border-color:var(--rojo-osc)}
+.btn.sec{background:transparent;color:var(--tinta);border-color:var(--tinta)}
+.btn.sec:hover{background:var(--chapa)}
+.motivo{font-size:.9rem;margin-top:8px}
+.cab .btn{display:none}
+.fija{position:fixed;inset:auto 0 0 0;z-index:20;height:var(--barra);padding:12px 16px;background:var(--blanco);border-top:2px solid var(--tinta)}
+.fija .btn{width:100%}
+.fija.oculta{visibility:hidden}
+
+/* Hero */
+.hero{padding-block:20px 48px}
+.hero-grid{display:grid;gap:24px}
+.bajada{font-size:1.125rem;line-height:1.4;margin-top:10px;max-width:34ch}
+.acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.acciones{gap:10px}
+.acciones .btn{flex:1 1 220px;min-height:48px;padding-block:10px}
+.aval{display:flex;gap:10px;align-items:flex-start;margin-top:-12px;font-weight:600;font-size:.95rem}
+.aval svg{flex:none;margin-top:2px}
+
+.empresas{margin-top:14px;font-weight:600}
+.compartir{margin-top:10px}
+.plata .compartir{margin-left:0}
+.cierre .acciones .compartir{margin-top:0;background:transparent;color:var(--blanco);border-color:var(--blanco)}
+.cierre .acciones .compartir:hover{background:var(--rojo-osc)}
+
+/* Contenedor de avance */
+.aval{order:0}
+.video{order:1}
+.cont{--p:0;position:relative;aspect-ratio:3/1;min-height:108px;border:solid var(--tinta);border-width:9px 7px;background:repeating-linear-gradient(90deg,#fff 0 10px,#DCE2E7 10px 13px,#fff 13px 16px,#C5CED6 16px 18px)}
+.pintura{position:absolute;inset:0 auto 0 0;width:calc(var(--p)*1%);background:repeating-linear-gradient(90deg,#D42820 0 10px,#A81D17 10px 13px,#D42820 13px 16px,#E0443C 16px 18px);border-right:3px solid var(--tinta);transition:width 1.4s cubic-bezier(.3,.7,.2,1)}
+/* puertas y barras de cierre, en el extremo derecho */
+.puertas{position:absolute;inset:0 0 0 auto;width:19%;border-left:3px solid var(--tinta)}
+.puertas::before{content:"";position:absolute;inset:0 auto 0 50%;border-left:2px solid var(--tinta)}
+.puertas i{position:absolute;top:4%;bottom:4%;width:3px;background:var(--tinta);box-shadow:0 0 0 1px #fff}
+.puertas i::after{content:"";position:absolute;top:58%;left:-1px;width:12px;height:5px;background:var(--tinta);box-shadow:0 0 0 1px #fff}
+.puertas i:nth-child(1){left:14%}.puertas i:nth-child(2){left:34%}.puertas i:nth-child(3){left:64%}.puertas i:nth-child(4){left:84%}
+.esq{position:absolute;width:13px;height:13px;background:var(--tinta);border:3px solid var(--tinta);border-radius:2px}
+.esq::after{content:"";position:absolute;inset:1px 0;background:#fff;border-radius:3px}
+.e1{left:-9px;top:-11px}.e2{right:-9px;top:-11px}.e3{left:-9px;bottom:-11px}.e4{right:-9px;bottom:-11px}
+.cota{position:relative;height:22px;margin-top:8px;border-left:2px solid var(--tinta);border-right:2px solid var(--linea)}
+.cota::before{content:"";position:absolute;left:0;right:0;top:10px;border-top:1px dashed var(--linea)}
+.cota span{position:absolute;left:0;top:9px;width:calc(var(--p)*1%);height:3px;background:var(--rojo);transition:width 1.4s cubic-bezier(.3,.7,.2,1)}
+.cota span::after{content:"";position:absolute;right:-1px;top:-8px;width:2px;height:19px;background:var(--rojo)}
+.cifra{font:700 clamp(1.9rem,8vw,2.75rem)/1.1 var(--titulo);margin-top:6px}
+.cifra small{font-size:.6em}
+.detalle{color:var(--gris)}
+.falla{max-width:none;border:2px dashed var(--gris);background:var(--chapa);color:var(--tinta);padding:24px 16px;font-weight:600;text-align:center}
+
+/* Video y fotos */
+.hueco{border:2px dashed var(--gris);background:repeating-linear-gradient(90deg,var(--chapa) 0 14px,#E3E2E0 14px 18px);display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;font-weight:600;color:var(--tinta)}
+.hueco span{background:var(--blanco);padding:6px 10px}
+.portada{aspect-ratio:16/9;flex-direction:column;gap:14px}
+.portada .play{width:64px;height:64px;padding:0;border-radius:50%;background:var(--rojo);display:grid;place-items:center}
+
+/* Problema */
+.fotos{display:grid;gap:16px;margin-top:28px}
+.fotos .hueco{aspect-ratio:4/3}
+
+/* Proyecto */
+.plano{margin-top:28px;border:2px solid #1F4E79;background-color:#F4F8FB;background-image:linear-gradient(#DCE8F2 1px,transparent 1px),linear-gradient(90deg,#DCE8F2 1px,transparent 1px);background-size:20px 20px}
+.plano svg{display:block;width:100%;height:auto}
+.plano figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;border-top:2px solid #1F4E79;background:var(--blanco);padding:8px 12px;font-size:.9rem}
+.plano figcaption strong{color:#1F4E79}
+.practica{margin-top:28px}
+.practica li{display:flex;gap:12px;padding-block:14px;border-top:1px solid var(--linea);font:700 1.35rem/1.2 var(--titulo)}
+.practica li::before{content:"";flex:none;width:14px;height:14px;margin-top:5px;background:var(--rojo)}
+.etapas{display:grid;gap:16px;margin-top:32px}
+.etapa{padding:20px}
+.etapa p{margin-top:8px}
+.etapa.uno{background:var(--tinta);color:var(--blanco);border-left:10px solid var(--rojo)}
+.etapa.dos{border:2px dashed var(--gris)}
+
+/* Rubros */
+.lista{margin-block:24px;border-top:3px solid var(--tinta)}
+.lista li{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding-block:14px;border-bottom:1px solid var(--linea)}
+.lista .monto{font:700 1.35rem/1.2 var(--titulo);text-align:right;white-space:nowrap}
+.estado{grid-column:1/-1;font-size:.9rem;display:flex;align-items:center;gap:8px;color:var(--gris)}
+.estado::before{content:"";width:12px;height:12px;border:2px solid var(--gris)}
+.estado.parcial::before{border-color:var(--rojo);background:linear-gradient(90deg,var(--rojo) 50%,transparent 50%)}
+.estado.ok::before{border-color:var(--rojo);background:var(--rojo)}
+.total{display:flex;justify-content:space-between;gap:16px;font:700 1.5rem/1.2 var(--titulo);margin-bottom:16px}
+.nota{border-left:6px solid var(--rojo);padding:4px 0 4px 14px;font-weight:600}
+
+/* Las cuentas */
+.cuentas{margin-top:40px;padding-top:24px;border-top:3px solid var(--tinta)}
+.resumen{font-size:1.2rem;margin-block:8px}
+.cuentas li{display:flex;justify-content:space-between;gap:16px;padding-block:10px;border-bottom:1px solid var(--linea)}
+.cuentas li span:last-child{white-space:nowrap}
+.cuentas small{display:block;color:var(--gris);font-size:.875rem}
+.cuentas details{max-width:520px}
+
+/* Cómo ayudar */
+.ayudas{display:grid;gap:20px;margin-top:24px}
+.plata{background:var(--chapa);border-top:10px solid var(--rojo);padding:24px 20px}
+.alias{display:block;margin-block:14px;border:2px dashed var(--tinta);padding:14px 10px;font:700 clamp(1.4rem,6.5vw,2rem)/1.1 var(--titulo);text-align:center;overflow-wrap:anywhere}
+.plata .btn,.empresa .btn,.manos .btn{width:100%}
+.empresa{position:relative;background:var(--tinta);color:var(--blanco);padding:28px 20px}
+.empresa p{margin-block:12px 20px}
+.manos{border:2px solid var(--tinta);padding:20px}
+.manos p{margin-block:8px 16px}
+
+/* Preguntas */
+details{border-bottom:1px solid var(--linea)}
+summary{cursor:pointer;padding-block:16px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:700 1.6rem/1 var(--titulo);color:var(--rojo)}
+details[open] summary::after{content:"−"}
+details p{padding-bottom:18px}
+
+/* Cierre */
+.cierre{background:var(--rojo);color:var(--blanco)}
+.cierre p{margin-bottom:24px}
+.cierre .btn{background:var(--blanco);border-color:var(--blanco);color:var(--rojo-osc)}
+.cierre :focus-visible{outline-color:var(--blanco)}
+footer{background:var(--tinta);color:var(--blanco);padding-block:32px}
+footer p+p{margin-top:8px}
+
+@media (min-width:640px){
+  .acciones .btn{flex:0 0 auto}
+  .fotos,.etapas{grid-template-columns:1fr 1fr}
+  .plata .btn,.empresa .btn,.manos .btn{width:auto}
+}
+@media (min-width:900px){
+  :root{--barra:0px}
+  html{scroll-padding-top:96px}
+  .fija{display:none}
+  .arriba{display:block;position:sticky;top:0;z-index:20}
+  nav{width:auto}
+  .cab .btn{display:inline-flex;min-height:44px;padding-block:8px}
+  section{padding-block:88px}
+  .hero{padding-block:56px 64px}
+  .hero-grid{grid-template-columns:1.1fr 1fr;gap:56px 48px;align-items:center}
+  .intro{order:1}
+  .video{order:2}
+  .avance,.aval{order:3;grid-column:1/-1}
+  .aval{margin-top:-40px}
+  .cont{aspect-ratio:7/1}
+  .dos-col{display:grid;grid-template-columns:5fr 6fr;gap:64px;align-items:start}
+  .dos-col .lista{margin-top:0}
+  .ayudas{grid-template-columns:1.15fr 1fr;align-items:stretch}
+  .plata{grid-row:span 2;padding:36px}
+  .alias{margin-block:24px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+
+/* Menú */
+.cab{padding-block:16px 6px;row-gap:6px}
+.cab .escudo{width:52px;height:52px}
+.cab .marca{gap:10px}
+.cab .marca b{font-size:1.15rem}
+.cab .marca small{font-size:.875rem}
+nav a{font-size:1.125rem;padding-block:10px}
+@media (min-width:900px){
+  .cab{padding-block:22px}
+  .cab .escudo{width:68px;height:68px}
+  .cab .marca b{font-size:1.6rem}
+  .cab .marca small{font-size:.95rem}
+  nav{gap:36px}
+  .cab .btn{min-height:52px;padding-inline:28px}
+  html{scroll-padding-top:128px}
+}
+.descarga{margin-top:20px}
+
+/* Movimiento (design-taste, sitios no tecnológicos): solo responde a lo que hace la persona */
+:root{--m-in:140ms;--m-out:200ms;--m-press:90ms;--m-ease:cubic-bezier(.2,.8,.2,1)}
+.btn{transition:background-color var(--m-out) var(--m-ease),border-color var(--m-out) var(--m-ease),color var(--m-out) var(--m-ease),transform var(--m-out) var(--m-ease),outline-offset var(--m-out) var(--m-ease)}
+.btn.sec:hover{background:rgba(26,26,28,.07)}
+nav a,.empresas a,footer a{text-decoration:none;background:linear-gradient(currentColor,currentColor) right bottom/0 1px no-repeat;transition:background-size var(--m-out) var(--m-ease),color var(--m-out),outline-offset var(--m-out)}
+nav a:hover,nav a:focus-visible,.empresas a:hover,.empresas a:focus-visible,footer a:hover,footer a:focus-visible{background-position:left bottom;background-size:100% 1px;transition-duration:var(--m-in)}
+nav a[aria-current]{color:var(--rojo);background-position:left bottom;background-size:100% 2px}
+.empresas a{display:inline-block;color:var(--rojo);padding-block:4px}
+footer a{display:inline-block;padding-block:4px}
+summary{transition:color var(--m-out)}
+:focus:not(:focus-visible){outline-offset:6px}
+@media (hover:hover) and (pointer:fine){
+  .btn:not(:disabled):hover{transform:translateY(-1px);transition-duration:var(--m-in)}
+}
+.btn:not(:disabled):active{transform:translateY(1px) scale(.985);transition-duration:var(--m-press)}
+p a:not(.btn){text-underline-offset:3px}
+.marca:hover b,summary:hover{color:var(--rojo)}
+
+.plata .btn,.cierre .acciones .btn{margin-top:0}
+.plata .motivo:empty{display:none}
+.botones{display:flex;flex-wrap:wrap;gap:12px}
+.botones .btn{flex:1 1 200px}
+.practica h3{margin-bottom:12px}
+.cuentas{border-top:1px solid var(--linea)}
+.bajada{max-width:40ch}
+@media (min-width:640px){.botones .btn{flex:0 0 auto}}
+@media (min-width:900px){.practica h3{margin-top:0}.practica{margin-top:28px}}
+</style>
+</head>
+<body>
+<a class="salto" href="#contenido">Saltar al contenido</a>
+
+<div class="arriba">
+
+<header>
+  <div class="wrap cab">
+    <a class="marca" href="#contenido">
+      <!-- Logo provisorio (foto de perfil de Instagram). Reemplazar por el escudo oficial. -->
+      <img class="escudo" src="data:image/jpeg;base64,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" width="52" height="52" alt="Logo de Bomberos Voluntarios de José C. Paz, Cuartel 234">
+      <span><b>Bomberos Voluntarios de José C. Paz</b><small>Cuartel 234</small></span>
+    </a>
+    <nav aria-label="Principal">
+      <a href="#proyecto">El proyecto</a>
+      <a href="#transparencia">Las cuentas</a>
+    </nav>
+    <a class="btn" href="#ayudar">Quiero ayudar</a>
+  </div>
+</header>
+</div>
+
+<main id="contenido">
+
+<section class="hero" aria-labelledby="t-hero">
+  <div class="wrap hero-grid">
+    <div class="intro">
+      <h1 id="t-hero">Un centro de entrenamiento</h1>
+      <p class="bajada">Somos los Bomberos Voluntarios de José&nbsp;C.&nbsp;Paz. Juntamos plata para armar un centro de entrenamiento a partir de un contenedor marítimo.</p>
+      <div class="acciones">
+        <a class="btn" href="#ayudar">Quiero ayudar</a>
+        <a class="btn sec" href="#plata">Ver en qué se usa la plata</a>
+      </div>
+      <p class="empresas"><a href="#empresas">¿Tu empresa tiene un contenedor? Donalo</a></p>
+    </div>
+
+    <div class="avance" id="avance" aria-live="polite">
+      <noscript><p class="falla">No pudimos cargar los números. Actualizá la página.</p></noscript>
+    </div>
+
+      <p class="aval">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0l9 3v7c0 5-4 8.500-9 10-5-1.5-9-5-9-10V3z" fill="#D42820"/><path d="M5.500 9.500l3 3 6-6.500" fill="none" stroke="#fff" stroke-width="2.5"/></svg>
+        Proyecto avalado por la jefatura del cuartel
+      </p>
+
+    <!-- Cuando exista el video: <video controls playsinline preload="none" poster="..."><source src="..." type="video/mp4"><track kind="captions" srclang="es-AR" label="Español" src="..." default></video> -->
+    <figure class="video">
+      <div class="hueco portada">
+        <span class="play" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg></span>
+        <span>Video: cómo entrenamos hoy</span>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="gris" aria-labelledby="t-problema">
+  <div class="wrap">
+    <h2 id="t-problema">Hoy entrenamos donde podemos</h2>
+    <p>Para practicar una búsqueda, movemos las camas del dormitorio del cuartel. Otras veces usamos la casa donde guardamos los materiales. Nos arreglamos con lo que hay, pero el espacio es limitado e incómodo. Queremos un lugar pensado para entrenar.</p>
+    <div class="fotos">
+      <div class="hueco"><span>Foto: práctica entre las camas del dormitorio</span></div>
+      <div class="hueco"><span>Foto: práctica en la casa donde guardan los materiales</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="proyecto" aria-labelledby="t-proyecto">
+  <div class="wrap">
+    <h2 id="t-proyecto">El proyecto</h2>
+    <p>Un centro de entrenamiento para distintas actividades, dentro del predio del cuartel central. La primera etapa suma humo de entrenamiento y paredes móviles.</p>
+    <p class="descarga"><a class="btn sec" href="proyecto-centro-de-entrenamiento.pdf" download>Descargar el proyecto en PDF</a></p>
+    <div class="dos-col">
+      <figure class="plano">
+        <svg viewBox="0 0 360 190" role="img" aria-label="Plano ilustrativo del contenedor visto desde arriba: una entrada, paredes móviles que arman un recorrido, una zona con humo y una persona a buscar al fondo.">
+          <rect x="14" y="30" width="332" height="128" fill="#fff" stroke="#1A1A1C" stroke-width="6"/>
+          <path d="M346 70v48" stroke="#fff" stroke-width="8"/>
+          <path d="M346 70l24-20" stroke="#1A1A1C" stroke-width="2" fill="none"/>
+          <g fill="#B7C0C8" opacity=".45"><circle cx="70" cy="74" r="30"/><circle cx="100" cy="100" r="34"/><circle cx="62" cy="120" r="28"/></g>
+          <g stroke="#1F4E79" stroke-width="6" stroke-dasharray="12 5"><path d="M260 34v78"/><path d="M178 154V78"/><path d="M104 34v72"/></g>
+          <path d="M338 94h-48v40h-82V54h-66v78H62V98" fill="none" stroke="#D42820" stroke-width="2.5" stroke-dasharray="3 5"/>
+          <circle cx="60" cy="86" r="11" fill="#D42820"/>
+          <g font-family="Barlow,Arial,sans-serif" font-size="13" font-weight="600" fill="#1A1A1C">
+            <text x="14" y="20">Persona a buscar, con humo</text>
+            <text x="346" y="20" text-anchor="end">Entrada</text>
+            <text x="180" y="180" text-anchor="middle" fill="#1F4E79">Paredes móviles</text>
+          </g>
+          <path d="M180 167v-10" stroke="#1F4E79" stroke-width="1.5"/>
+        </svg>
+        <figcaption><strong>Plano ilustrativo</strong><span>No es el diseño final</span></figcaption>
+      </figure>
+      <div class="practica">
+        <h3>Entre otras cosas, vamos a practicar</h3>
+        <ul>
+          <li>Buscar a una persona en un lugar lleno de humo</li>
+          <li>Moverse y rescatar en espacios reducidos</li>
+          <li>Rescatar a un compañero atrapado</li>
+        </ul>
+      </div>
+    </div>
+    <ol class="etapas">
+      <li class="etapa uno">
+        <h3>Etapa 1: búsqueda y rescate</h3>
+        <p>Lo que vamos a armar ahora. <strong>Esta campaña es solo para esta etapa.</strong></p>
+      </li>
+      <li class="etapa dos">
+        <h3>Etapa 2: fuego real</h3>
+        <p>Más adelante. Necesita su propio diseño, presupuesto y permisos, así que <strong>no entra en esta meta</strong>.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="gris" id="plata" aria-labelledby="t-plata">
+  <div class="wrap dos-col">
+    <div>
+      <h2 id="t-plata">En qué se usa la plata</h2>
+      <p>Esto es lo que cuesta la primera etapa y cómo venimos.</p>
+      <p class="nota" style="margin-top:20px">Si una empresa dona el contenedor, bajamos la meta y lo avisamos acá.</p>
+    </div>
+    <div id="rubros"></div>
+  </div>
+  <div class="wrap cuentas" id="transparencia">
+    <h3>Cuánto juntamos y cuánto gastamos</h3>
+    <div id="cuentas"></div>
+    <p class="motivo" id="actualizado" hidden></p>
+  </div>
+</section>
+
+<section id="ayudar" aria-labelledby="t-ayudar">
+  <div class="wrap">
+    <h2 id="t-ayudar">Cómo ayudar</h2>
+    <p>Podés ayudar con plata, con un contenedor, con materiales o con trabajo.</p>
+    <div class="ayudas">
+      <div class="plata">
+        <h3>Vecinos y comercios: doná plata</h3>
+        <p style="margin-top:8px">Transferí a este alias. Cualquier monto suma.</p>
+        <p class="alias"><span id="alias">ALIAS.DE.EJEMPLO</span></p>
+        <p class="motivo" id="titular" hidden></p>
+        <div class="botones">
+          <button class="btn" type="button" id="copiar">Copiar alias</button>
+        <button class="btn sec compartir" type="button">Compartir por WhatsApp</button>
+        </div>
+        <p class="motivo" id="copiado" role="status"></p>
+      </div>
+      <div class="empresa" id="empresas">
+        <h3>¿Tu empresa tiene un contenedor?</h3>
+        <p>El contenedor es nuestro gasto más grande. Si tu empresa tiene uno para donar, escribinos.</p>
+        <a class="btn" data-asunto="Quiero donar un contenedor" href="https://www.instagram.com/bomberos.josecpaz/" target="_blank" rel="noopener">Ofrecer un contenedor</a>
+        <p class="motivo via">Te lleva a nuestro Instagram.</p>
+      </div>
+      <div class="manos">
+        <h3>Materiales o mano de obra</h3>
+        <p>¿Tenés materiales o sabés un oficio? También nos sirve.</p>
+        <a class="btn sec" data-asunto="Quiero ayudar con materiales o trabajo" href="https://www.instagram.com/bomberos.josecpaz/" target="_blank" rel="noopener">Contactar al cuartel</a>
+        <p class="motivo via">Te lleva a nuestro Instagram.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="gris" aria-labelledby="t-faq">
+  <div class="wrap dos-col">
+    <h2 id="t-faq">Preguntas frecuentes</h2>
+    <div>
+      <details><summary>¿Cómo dono?</summary><p>Copiá el alias en <a href="#ayudar">Cómo ayudar</a> y transferí desde tu banco o billetera virtual.</p></details>
+      <details><summary>¿Cómo sé en qué se gastó?</summary><p>Publicamos <a href="#plata">acá</a> cada gasto y lo que todavía falta.</p></details>
+      <details><summary>¿Puedo donar materiales?</summary><p>Sí, y también mano de obra. Escribinos desde <a href="#ayudar">Cómo ayudar</a>.</p></details>
+      <details><summary>¿Se va a usar fuego real?</summary><p>No en esta etapa. Es una etapa futura, con su propio diseño, presupuesto y permisos.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="cierre" aria-labelledby="t-cierre">
+  <div class="wrap">
+    <h2 id="t-cierre">Sumate a armar el centro de entrenamiento</h2>
+    <p>Podés aportar plata, un contenedor, materiales o trabajo.</p>
+    <div class="acciones"><a class="btn" href="#ayudar">Quiero ayudar</a><button class="btn compartir" type="button">Compartir por WhatsApp</button></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Bomberos Voluntarios de José C. Paz, Cuartel 234</strong></p>
+    <p><a href="https://www.instagram.com/bomberos.josecpaz/" target="_blank" rel="noopener">Instagram: @bomberos.josecpaz</a></p>
+    <p><a href="proyecto-centro-de-entrenamiento.pdf" download>Descargar el proyecto en PDF</a></p>
+    <p id="contacto" hidden></p>
+  </div>
+</footer>
+
+<div class="fija"><a class="btn" href="#ayudar">Quiero ayudar</a></div>
+
+<!-- ===================== DATOS =====================
+     Único lugar con números. Más adelante se reemplaza por la lectura de un Google Sheets público. -->
+<script id="datos">
+document.head.insertAdjacentHTML("beforeend", `<link rel="icon" href="${document.querySelector(".escudo").src}">`);
+const CONFIG = {
+  moneda: "USD",
+  // Pendiente de confirmar: si se aceptan pesos y cómo se cuentan para la meta en USD.
+  titular: "",                  // nombre a quien está la cuenta del alias
+  whatsapp: "",                 // chip del cuartel, solo números: 549 + código de área + número (sin 0 ni 15)
+  actualizado: null,            // ej.: "DD/MM/AAAA"
+  rubros: [                     // la meta es la suma de los rubros no donados
+    { id: "contenedor", nombre: "Contenedor",                   monto: 2800, donado: false },
+    { id: "flete",      nombre: "Flete y grúa",                 monto: 600 },
+    { id: "base",       nombre: "Base de hormigón",             monto: 400 },
+    { id: "herreria",   nombre: "Herrería y paredes móviles",   monto: 700 },
+    { id: "seguridad",  nombre: "Seguridad e iluminación",      monto: 500 }
+  ],
+  ingresos: [
+    { concepto: "Venta de alimentos",     monto: 900, fecha: null },
+    { concepto: "Donaciones de vecinos",  monto: 650, fecha: null },
+    { concepto: "Aporte de un comercio",  monto: 300, fecha: null }
+  ],
+  gastos: [                     // "rubro" debe coincidir con el id de un rubro
+    { rubro: "base",     concepto: "Base de hormigón", monto: 400, fecha: null },
+    { rubro: "herreria", concepto: "Herrería",         monto: 220, fecha: null }
+  ]
+};
+</script>
+
+<script>
+(() => {
+  const ERROR = "No pudimos cargar los números. Actualizá la página.";
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const num = new Intl.NumberFormat("es-AR", { maximumFractionDigits: 0, useGrouping: true });
+
+  // Punto de reemplazo: acá irá el fetch al Google Sheets.
+  // Para ver el diseño de error, abrir la página con ?sin-datos
+  async function cargarDatos() {
+    if (new URLSearchParams(location.search).has("sin-datos")) throw new Error("sin datos");
+    return CONFIG;
+  }
+
+  function calcular(d) {
+    const suma = lista => lista.reduce((t, x) => {
+      if (!Number.isFinite(x.monto) || x.monto < 0) throw new Error("monto inválido");
+      return t + x.monto;
+    }, 0);
+    const meta = suma(d.rubros.filter(r => !r.donado));
+    if (!meta) throw new Error("meta vacía");
+    const recaudado = suma(d.ingresos), gastado = suma(d.gastos);
+    return { meta, recaudado, gastado,
+      disponible: recaudado - gastado,
+      falta: Math.max(meta - recaudado, 0),
+      pct: Math.round(recaudado / meta * 100) };
+  }
+
+  function pintar(d) {
+    const t = calcular(d);
+    const $$ = n => (n < 0 ? "−" : "") + esc(d.moneda) + " " + num.format(Math.abs(n));
+    const lleno = Math.min(t.pct, 100);
+
+    $("avance").innerHTML = `
+      <div class="cont" role="progressbar" aria-label="Avance de la campaña" aria-valuemin="0" aria-valuemax="100"
+           aria-valuenow="${lleno}" aria-valuetext="${$$(t.recaudado)} de ${$$(t.meta)}, ${t.pct}%">
+        <div class="pintura"></div>
+        <div class="puertas"><i></i><i></i><i></i><i></i></div>
+        <b class="esq e1"></b><b class="esq e2"></b><b class="esq e3"></b><b class="esq e4"></b>
+      </div>
+      <div class="cota" aria-hidden="true"><span></span></div>
+      <p class="cifra">${$$(t.recaudado)} <small>de ${$$(t.meta)}</small></p>
+      <p class="detalle">${t.pct}% recaudado. ${t.falta ? "Faltan " + $$(t.falta) + "." : "Llegamos a la meta."}</p>`;
+    const av = $("avance");
+    // dos cuadros para que la pintura avance desde cero una sola vez
+    requestAnimationFrame(() => requestAnimationFrame(() =>
+      av.querySelectorAll(".cont,.cota").forEach(e => e.style.setProperty("--p", lleno))));
+
+    $("rubros").innerHTML = `<ul class="lista">${d.rubros.map(r => {
+      const pagado = d.gastos.filter(g => g.rubro === r.id).reduce((s, g) => s + g.monto, 0);
+      const [clase, texto] = r.donado ? ["ok", "Donado: no suma a la meta"]
+        : pagado >= r.monto ? ["ok", "Pagado"]
+        : pagado > 0 ? ["parcial", `Ya pagamos ${$$(pagado)} de ${$$(r.monto)}`]
+        : ["", "Pendiente"];
+      return `<li><strong>${esc(r.nombre)}</strong><span class="monto">${$$(r.monto)}</span><span class="estado ${clase}">${texto}</span></li>`;
+    }).join("")}</ul>
+    <p class="total"><span>Meta total</span><span>${$$(t.meta)}</span></p>`;
+
+    const filas = d.ingresos.map(m =>
+      `<li><span>${esc(m.concepto)}${m.fecha ? `<small>${esc(m.fecha)}</small>` : ""}</span><span>${$$(m.monto)}</span></li>`).join("");
+
+    $("cuentas").innerHTML = `
+      <p class="resumen">Juntamos <strong>${$$(t.recaudado)}</strong>. Ya usamos <strong>${$$(t.gastado)}</strong> y quedan <strong>${$$(t.disponible)}</strong> para lo que falta.</p>
+      <details><summary>Ver de dónde vino la plata</summary><ul>${filas}</ul></details>`;
+
+    if (d.actualizado) {
+      $("actualizado").textContent = "Actualizado al " + d.actualizado; $("actualizado").hidden = false;
+      av.insertAdjacentHTML("beforeend", `<p class="detalle">Actualizado al ${esc(d.actualizado)}</p>`);
+    }
+  }
+
+  // La barra fija se esconde cuando ya hay un botón o la sección de ayuda a la vista
+  if ("IntersectionObserver" in window) {
+    const aLaVista = new Set();
+    const obs = new IntersectionObserver(entradas => {
+      entradas.forEach(e => aLaVista[e.isIntersecting ? "add" : "delete"](e.target));
+      document.querySelector(".fija").classList.toggle("oculta", aLaVista.size > 0);
+    });
+    document.querySelectorAll(".hero .acciones .btn:first-child, #ayudar, .cierre, footer").forEach(e => obs.observe(e));
+  }
+
+  if (CONFIG.titular) {
+    $("titular").textContent = `Titular: ${CONFIG.titular}. Fijate que coincida antes de confirmar.`;
+    $("titular").hidden = false;
+  }
+
+  document.querySelectorAll(".compartir").forEach(b => b.addEventListener("click", () => {
+    const texto = "Ayudemos a los Bomberos Voluntarios de José C. Paz a armar su centro de entrenamiento.";
+    const url = location.protocol.startsWith("http") ? location.href.split(/[?#]/)[0] : "";
+    window.open("https://wa.me/?text=" + encodeURIComponent((texto + " " + url).trim()), "_blank", "noopener");
+  }));
+
+  const wsp = CONFIG.whatsapp.replace(/\D/g, "");
+  if (wsp) {
+    document.querySelectorAll("[data-asunto]").forEach(a => {
+      a.href = `https://wa.me/${wsp}?text=${encodeURIComponent("Hola, les escribo desde la página. " + a.dataset.asunto + ".")}`;
+    });
+    document.querySelectorAll(".via").forEach(e => e.textContent = "Te abre un chat de WhatsApp con el cuartel.");
+    $("contacto").innerHTML = `<a href="https://wa.me/${wsp}" target="_blank" rel="noopener">WhatsApp del cuartel</a>`;
+    $("contacto").hidden = false;
+  }
+  $("copiar").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText($("alias").textContent);
+      $("copiado").textContent = "Listo, alias copiado. Abrí tu banco o billetera y pegalo. ¡Gracias!";
+    } catch {
+      $("copiado").textContent = "No se pudo copiar. Mantené apretado el alias para copiarlo.";
+    }
+  });
+
+  // Marca en el menú la sección que se está viendo
+  if ("IntersectionObserver" in window) {
+    const enlaces = [...document.querySelectorAll("nav a")];
+    const vistas = new Set();
+    const mira = new IntersectionObserver(entradas => {
+      entradas.forEach(e => vistas[e.isIntersecting ? "add" : "delete"](e.target.id));
+      enlaces.forEach(a => vistas.has(a.hash.slice(1)) ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+    }, { rootMargin: "-35% 0px -55% 0px" });
+    enlaces.forEach(a => mira.observe(document.querySelector(a.hash)));
+  }
+
+  cargarDatos().then(pintar).catch(() => {
+    ["avance", "rubros", "cuentas"].forEach(id => $(id).innerHTML = `<p class="falla" role="status">${ERROR}</p>`);
+    $("avance").insertAdjacentHTML("beforeend", '<p class="empresas"><a href="#ayudar">Igual podés ayudar ahora</a></p>');
+  });
+})();
+</script>
+</body>
 </html>
