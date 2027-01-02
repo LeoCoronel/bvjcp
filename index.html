@@ -449,6 +449,8 @@ p a:not(.btn){text-underline-offset:3px}
 <script id="datos">
 document.head.insertAdjacentHTML("beforeend", `<link rel="icon" href="${document.querySelector(".escudo").src}">`);
 const CONFIG = {
+  planilla: "",                 // enlace CSV de la hoja "Web" publicada; vacío = usa los datos de acá abajo
+  alias: "ALIAS.DE.EJEMPLO",
   moneda: "USD",
   mostrarCuentas: false,        // true: muestra recaudado, gastos y estado de cada rubro (solo con cifras reales); false: contenedor en cero
   // Pendiente de confirmar: si se aceptan pesos y cómo se cuentan para la meta en USD.
@@ -481,11 +483,61 @@ const CONFIG = {
   const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const num = new Intl.NumberFormat("es-AR", { maximumFractionDigits: 0, useGrouping: true });
 
-  // Punto de reemplazo: acá irá el fetch al Google Sheets.
+  // Convierte un CSV (con comillas) en filas.
+  function leerCSV(texto) {
+    const filas = [[]]; let celda = "", comillas = false;
+    for (let i = 0; i < texto.length; i++) {
+      const c = texto[i];
+      if (comillas) {
+        if (c === '"' && texto[i + 1] === '"') { celda += c; i++; }
+        else if (c === '"') comillas = false;
+        else celda += c;
+      } else if (c === '"') comillas = true;
+      else if (c === ",") { filas.at(-1).push(celda); celda = ""; }
+      else if (c === "\n") { filas.at(-1).push(celda); celda = ""; filas.push([]); }
+      else if (c !== "\r") celda += c;
+    }
+    filas.at(-1).push(celda);
+    return filas;
+  }
+
+  // "USD 2.800" o "1.234,5" -> número
+  const numero = v => Number(String(v).replace(/[^\d,-]/g, "").replace(",", "."));
+
+  // Columnas de la hoja Web: A-B datos, D-G rubros, I-K ingresos, M-P gastos.
+  function desdePlanilla(texto) {
+    const filas = leerCSV(texto).slice(1);
+    const dato = Object.fromEntries(filas.filter(f => f[0]).map(f => [f[0].trim(), (f[1] || "").trim()]));
+    const rubros = filas.filter(f => f[3]).map(f => ({ id: f[3], nombre: f[3], monto: numero(f[4]), donado: f[6] === "Donado" }));
+    if (!rubros.length) throw new Error("planilla sin rubros");
+    return { ...CONFIG,
+      alias: dato.alias || CONFIG.alias,
+      titular: dato.titular || CONFIG.titular,
+      whatsapp: dato.whatsapp || CONFIG.whatsapp,
+      actualizado: dato.actualizado || null,
+      mostrarCuentas: /^s[ií]$/i.test(dato.mostrar_cuentas || ""),
+      rubros,
+      ingresos: filas.filter(f => f[10]).map(f => ({ fecha: f[8], concepto: f[9], monto: numero(f[10]) })),
+      gastos: filas.filter(f => f[15]).map(f => ({ fecha: f[12], rubro: f[13], concepto: f[14], monto: numero(f[15]) }))
+    };
+  }
+
   // Para ver el diseño de error, abrir la página con ?sin-datos
   async function cargarDatos() {
     if (new URLSearchParams(location.search).has("sin-datos")) throw new Error("sin datos");
-    return CONFIG;
+    if (!CONFIG.planilla) return CONFIG;
+    try {
+      const control = new AbortController();
+      setTimeout(() => control.abort(), 6000);
+      const res = await fetch(CONFIG.planilla, { signal: control.signal, cache: "no-store" });
+      if (!res.ok) throw new Error(res.status);
+      const datos = desdePlanilla(await res.text());
+      calcular(datos);
+      return datos;
+    } catch (e) {
+      console.warn("No se pudo leer la planilla; uso los datos de la página.", e);
+      return CONFIG;
+    }
   }
 
   function calcular(d) {
@@ -502,7 +554,24 @@ const CONFIG = {
       pct: Math.round(recaudado / meta * 100) };
   }
 
+  function aplicarContacto(d) {
+    $("alias").textContent = d.alias;
+    if (d.titular) {
+      $("titular").textContent = `Titular: ${d.titular}. Fijate que coincida antes de confirmar.`;
+      $("titular").hidden = false;
+    }
+    const wsp = String(d.whatsapp).replace(/\D/g, "");
+    if (!wsp) return;
+    document.querySelectorAll("[data-asunto]").forEach(a => {
+      a.href = `https://wa.me/${wsp}?text=${encodeURIComponent("Hola, les escribo desde la página. " + a.dataset.asunto + ".")}`;
+    });
+    document.querySelectorAll(".via").forEach(e => e.textContent = "Te abre un chat de WhatsApp con el cuartel.");
+    $("contacto").innerHTML = `<a href="https://wa.me/${wsp}" target="_blank" rel="noopener">WhatsApp del cuartel</a>`;
+    $("contacto").hidden = false;
+  }
+
   function pintar(d) {
+    aplicarContacto(d);
     // Sin cifras reales, el contenedor arranca en cero.
     const t = calcular(d.mostrarCuentas ? d : { ...d, ingresos: [], gastos: [] });
     const $$ = n => (n < 0 ? "−" : "") + esc(d.moneda) + " " + num.format(Math.abs(n));
@@ -558,26 +627,12 @@ const CONFIG = {
     document.querySelectorAll(".hero .acciones .btn:first-child, #ayudar, .cierre, footer").forEach(e => obs.observe(e));
   }
 
-  if (CONFIG.titular) {
-    $("titular").textContent = `Titular: ${CONFIG.titular}. Fijate que coincida antes de confirmar.`;
-    $("titular").hidden = false;
-  }
-
   document.querySelectorAll(".compartir").forEach(b => b.addEventListener("click", () => {
     const texto = "Ayudemos a los Bomberos Voluntarios de José C. Paz a armar su centro de entrenamiento.";
     const url = location.protocol.startsWith("http") ? location.href.split(/[?#]/)[0] : "";
     window.open("https://wa.me/?text=" + encodeURIComponent((texto + " " + url).trim()), "_blank", "noopener");
   }));
 
-  const wsp = CONFIG.whatsapp.replace(/\D/g, "");
-  if (wsp) {
-    document.querySelectorAll("[data-asunto]").forEach(a => {
-      a.href = `https://wa.me/${wsp}?text=${encodeURIComponent("Hola, les escribo desde la página. " + a.dataset.asunto + ".")}`;
-    });
-    document.querySelectorAll(".via").forEach(e => e.textContent = "Te abre un chat de WhatsApp con el cuartel.");
-    $("contacto").innerHTML = `<a href="https://wa.me/${wsp}" target="_blank" rel="noopener">WhatsApp del cuartel</a>`;
-    $("contacto").hidden = false;
-  }
   $("copiar").addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText($("alias").textContent);
