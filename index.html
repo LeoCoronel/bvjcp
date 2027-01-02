@@ -450,7 +450,7 @@ p a:not(.btn){text-underline-offset:3px}
 document.head.insertAdjacentHTML("beforeend", `<link rel="icon" href="${document.querySelector(".escudo").src}">`);
 const CONFIG = {
   moneda: "USD",
-  mostrarCuentas: false,        // true: muestra recaudado, gastos y el estado de cada rubro (usar solo con cifras reales)
+  mostrarCuentas: false,        // true: muestra recaudado, gastos y estado de cada rubro (solo con cifras reales); false: contenedor en cero
   // Pendiente de confirmar: si se aceptan pesos y cómo se cuentan para la meta en USD.
   titular: "",                  // nombre a quien está la cuenta del alias
   whatsapp: "",                 // chip del cuartel, solo números: 549 + código de área + número (sin 0 ni 15)
@@ -503,7 +503,8 @@ const CONFIG = {
   }
 
   function pintar(d) {
-    const t = calcular(d);
+    // Sin cifras reales, el contenedor arranca en cero.
+    const t = calcular(d.mostrarCuentas ? d : { ...d, ingresos: [], gastos: [] });
     const $$ = n => (n < 0 ? "−" : "") + esc(d.moneda) + " " + num.format(Math.abs(n));
     const lleno = Math.min(t.pct, 100);
 
