@@ -250,6 +250,7 @@ p a:not(.btn){text-underline-offset:3px}
 .bajada{max-width:40ch}
 @media (min-width:640px){.botones .btn{flex:0 0 auto}}
 @media (min-width:900px){.practica h3{margin-top:0}.practica{margin-top:28px}}
+[data-cuentas][hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -266,7 +267,7 @@ p a:not(.btn){text-underline-offset:3px}
     </a>
     <nav aria-label="Principal">
       <a href="#proyecto">El proyecto</a>
-      <a href="#transparencia">Las cuentas</a>
+      <a href="#transparencia" data-cuentas hidden>Las cuentas</a>
     </nav>
     <a class="btn" href="#ayudar">Quiero ayudar</a>
   </div>
@@ -367,12 +368,12 @@ p a:not(.btn){text-underline-offset:3px}
   <div class="wrap dos-col">
     <div>
       <h2 id="t-plata">En qué se usa la plata</h2>
-      <p>Esto es lo que cuesta la primera etapa y cómo venimos.</p>
+      <p>Esto es lo que cuesta la primera etapa.</p>
       <p class="nota" style="margin-top:20px">Si una empresa dona el contenedor, bajamos la meta y lo avisamos acá.</p>
     </div>
     <div id="rubros"></div>
   </div>
-  <div class="wrap cuentas" id="transparencia">
+  <div class="wrap cuentas" id="transparencia" data-cuentas hidden>
     <h3>Cuánto juntamos y cuánto gastamos</h3>
     <div id="cuentas"></div>
     <p class="motivo" id="actualizado" hidden></p>
@@ -416,7 +417,7 @@ p a:not(.btn){text-underline-offset:3px}
     <h2 id="t-faq">Preguntas frecuentes</h2>
     <div>
       <details><summary>¿Cómo dono?</summary><p>Copiá el alias en <a href="#ayudar">Cómo ayudar</a> y transferí desde tu banco o billetera virtual.</p></details>
-      <details><summary>¿Cómo sé en qué se gastó?</summary><p>Publicamos <a href="#plata">acá</a> cada gasto y lo que todavía falta.</p></details>
+      <details data-cuentas hidden><summary>¿Cómo sé en qué se gastó?</summary><p>Publicamos <a href="#plata">acá</a> cada gasto y lo que todavía falta.</p></details>
       <details><summary>¿Puedo donar materiales?</summary><p>Sí, y también mano de obra. Escribinos desde <a href="#ayudar">Cómo ayudar</a>.</p></details>
       <details><summary>¿Se va a usar fuego real?</summary><p>No en esta etapa. Es una etapa futura, con su propio diseño, presupuesto y permisos.</p></details>
     </div>
@@ -449,6 +450,7 @@ p a:not(.btn){text-underline-offset:3px}
 document.head.insertAdjacentHTML("beforeend", `<link rel="icon" href="${document.querySelector(".escudo").src}">`);
 const CONFIG = {
   moneda: "USD",
+  mostrarCuentas: false,        // true: muestra recaudado, gastos y el estado de cada rubro (usar solo con cifras reales)
   // Pendiente de confirmar: si se aceptan pesos y cómo se cuentan para la meta en USD.
   titular: "",                  // nombre a quien está la cuenta del alias
   whatsapp: "",                 // chip del cuartel, solo números: 549 + código de área + número (sin 0 ni 15)
@@ -526,9 +528,11 @@ const CONFIG = {
         : pagado >= r.monto ? ["ok", "Pagado"]
         : pagado > 0 ? ["parcial", `Ya pagamos ${$$(pagado)} de ${$$(r.monto)}`]
         : ["", "Pendiente"];
-      return `<li><strong>${esc(r.nombre)}</strong><span class="monto">${$$(r.monto)}</span><span class="estado ${clase}">${texto}</span></li>`;
+      return `<li><strong>${esc(r.nombre)}</strong><span class="monto">${$$(r.monto)}</span>${d.mostrarCuentas || r.donado ? `<span class="estado ${clase}">${texto}</span>` : ""}</li>`;
     }).join("")}</ul>
     <p class="total"><span>Meta total</span><span>${$$(t.meta)}</span></p>`;
+
+    if (d.mostrarCuentas) document.querySelectorAll("[data-cuentas]").forEach(e => e.hidden = false);
 
     const filas = d.ingresos.map(m =>
       `<li><span>${esc(m.concepto)}${m.fecha ? `<small>${esc(m.fecha)}</small>` : ""}</span><span>${$$(m.monto)}</span></li>`).join("");
